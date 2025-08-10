@@ -1,0 +1,38 @@
+<!-- 顶部安全区 -->
+<view class="safe-area"></view>
+<!-- 顶部信息区 -->
+<view class="header">
+  <view class="location">{{plant}}</view>
+  <view class="date">{{createTime}}</view>
+</view>
+
+<!-- 问题详情卡片（支持多问题） -->
+<block wx:for="{{problemList}}" wx:key="index">
+  <view class="detail-card">
+    <view class="detail-title">{{item.category}}: {{item.description}}</view>
+    <view class="detail-imgs">
+      <block wx:for="{{item.images}}" wx:key="*this">
+        <image class="detail-img" src="{{item}}" mode="aspectFill" data-current="{{item}}" bindtap="previewImage" data-problem-index="{{index}}"/>
+      </block>
+    </view>
+
+    <!-- 待整改状态下的操作区 -->
+    <view wx:if="{{item.status === 'pending'}}" class="action-area">
+      <button class="action-btn" bindtap="uploadMedia" data-problem-index="{{index}}">上传图片/视频</button>
+      <button class="action-btn" bindtap="editDescription" data-problem-index="{{index}}">填写整改说明</button>
+      <button class="submit-btn" bindtap="submitRectification" data-problem-index="{{index}}">提交整改</button>
+    </view>
+
+    <!-- 已整改状态下的结果区 -->
+    <view wx:elif="{{item.status === 'done'}}" class="result-area">
+      <view class="status-tag completed">已整改</view>
+      <view class="result-info">整改提交于 {{item.rectifyTime}}</view>
+      <view class="result-info">整改说明：{{item.rectifyDesc}}</view>
+      <view class="detail-imgs">
+        <block wx:for="{{item.rectifyImages}}" wx:key="*this">
+          <image class="detail-img" src="{{item}}" mode="aspectFill" />
+        </block>
+      </view>
+    </view>
+  </view>
+</block>

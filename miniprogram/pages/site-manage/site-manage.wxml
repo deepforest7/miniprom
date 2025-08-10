@@ -1,0 +1,14 @@
+<view class="site-manage-page">
+  <view class="site-list">
+    <block wx:for="{{sites}}" wx:key="_id">
+      <view class="site-item">
+        <text>{{item.name}}</text>
+        <button size="mini" data-id="{{item._id}}" bindtap="deleteSite">删除</button>
+      </view>
+    </block>
+  </view>
+  <view class="add-site">
+    <input placeholder="请输入新站点名称" model:value="{{newSiteName}}" bindinput="onInput" />
+    <button bindtap="addSite">添加站点</button>
+  </view>
+</view>

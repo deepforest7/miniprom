@@ -1,0 +1,50 @@
+.safe-area {
+  height: env(safe-area-inset-top);
+  background: #f6f8fa;
+}
+.header {
+  padding: 32rpx 32rpx 0 32rpx;
+  background: #f6f8fa;
+}
+.manager-info {
+  font-size: 30rpx;
+  color: #4e8cff;
+  font-weight: bold;
+  margin-bottom: 16rpx;
+}
+.section-title {
+  font-size: 28rpx;
+  color: #22334d;
+  font-weight: 600;
+  margin: 24rpx 0 12rpx 32rpx;
+}
+.order-list {
+  padding: 0 24rpx 24rpx 24rpx;
+}
+.order-card {
+  background: #fff;
+  border-radius: 16rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.06);
+  padding: 24rpx;
+}
+.order-title {
+  font-size: 26rpx;
+  font-weight: bold;
+  color: #2a3c4a;
+  margin-bottom: 8rpx;
+}
+.order-desc {
+  font-size: 24rpx;
+  color: #4a4a4a;
+  margin-bottom: 8rpx;
+}
+.order-status {
+  font-size: 24rpx;
+  color: #4e8cff;
+  margin-bottom: 8rpx;
+}
+.order-deadline {
+  font-size: 22rpx;
+  color: #888;
+}

@@ -1,0 +1,8 @@
+.site-manage-page { padding: 32rpx 24rpx; }
+.site-list { margin-bottom: 40rpx; }
+.site-item { display: flex; align-items: center; margin-bottom: 20rpx; }
+.site-item text { flex: 1; }
+.add-site { display: flex; }
+.add-site input { flex: 1; margin-right: 20rpx; }
+.add-site button { background: #007aff; color: #fff; border-radius: 12rpx; }
+.site-item button { background: #f6f6f6; color: #007aff; border-radius: 12rpx; }

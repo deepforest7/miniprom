@@ -1,0 +1,16 @@
+<!-- 顶部安全区 -->
+<view class="safe-area"></view>
+<view class="header">
+  <view class="manager-info">{{userName}}（{{userPlant}}经理）</view>
+</view>
+<view class="section-title">本水厂整改单</view>
+<scroll-view scroll-y="true" class="order-list">
+  <block wx:for="{{orderList}}" wx:key="id">
+    <view class="order-card" bindtap="goToDetail" data-id="{{item.id}}">
+      <view class="order-title">整改单编号：{{item.id}}</view>
+      <view class="order-desc">{{item.problems[0].description}}</view>
+      <view class="order-status">状态：{{item.problems[0].status}}</view>
+      <view class="order-deadline">建议完成期限：{{item.deadline}}</view>
+    </view>
+  </block>
+</scroll-view>

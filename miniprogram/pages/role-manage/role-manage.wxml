@@ -1,0 +1,11 @@
+<view class="role-manage-container">
+  <view class="role-manage-title">角色管理</view>
+  <block wx:for="{{userList}}" wx:key="id">
+    <view class="user-row">
+      <view class="user-info">{{item.name}}（{{item.plant}}）</view>
+      <picker mode="selector" range="{{roleLabelList}}" value="{{item.roleIndex}}" data-index="{{index}}" bindchange="onRoleChange">
+        <view class="role-picker">{{item.roleLabel}}</view>
+      </picker>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,40 @@
+{
+  "pages": [
+    "pages/inspection-list/inspection-list",
+    "pages/index/index",
+    "pages/example/index",
+    "pages/role-manage/role-manage",
+    "pages/manager-center/manager-center",
+  "pages/inspection-detail/inspection-detail",
+  "pages/add-issue/add-issue",
+  "pages/site-config/site-config",
+  "pages/site-manage/site-manage"
+  ],
+  "window": {
+    "backgroundColor": "#F6F6F6",
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#F6F6F6",
+    "navigationBarTitleText": "云开发 QuickStart",
+    "navigationBarTextStyle": "black"
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+  ,
+  "tabBar": {
+    "list": [
+      {
+        "pagePath": "pages/inspection-list/inspection-list",
+        "text": "整改单",
+        "iconPath": "images/icons/goods.png",
+        "selectedIconPath": "images/icons/goods-active.png"
+      },
+      {
+        "pagePath": "pages/site-config/site-config",
+        "text": "配置",
+  "iconPath": "images/icons/home.png",
+  "selectedIconPath": "images/icons/home.png"
+      }
+    ]
+  }
+}

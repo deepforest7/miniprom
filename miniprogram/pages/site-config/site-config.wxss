@@ -1,0 +1,13 @@
+.config-page { padding: 32rpx 24rpx; }
+.user-info-area { display: flex; flex-direction: column; align-items: center; margin-bottom: 32rpx; }
+.avatar { width: 120rpx; height: 120rpx; border-radius: 50%; margin-bottom: 16rpx; background: #f2f2f2; }
+.openid { color: #888; font-size: 24rpx; word-break: break-all; text-align: center; }
+.vertical-tabs { display: flex; flex-direction: column; gap: 20rpx; margin-bottom: 32rpx; }
+.vertical-tab { background: #f6f6f6; color: #333; border: none; border-radius: 12rpx; padding: 24rpx 0; font-size: 32rpx; }
+.vertical-tab.active { background: #007aff; color: #fff; }
+.tab-content { margin-top: 0; }
+.site-list { margin-bottom: 40rpx; }
+.site-item { display: flex; align-items: center; margin-bottom: 20rpx; }
+.site-item text { flex: 1; }
+.add-site { display: flex; }
+.add-site input { flex: 1; margin-right: 20rpx; }

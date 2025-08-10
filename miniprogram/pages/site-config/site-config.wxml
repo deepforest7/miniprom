@@ -1,0 +1,16 @@
+<view class="config-page">
+  <view class="user-info-area">
+    <image class="avatar" src="/images/avatar.png" mode="aspectFill" />
+    <view class="openid">OpenID: {{openid}}</view>
+  </view>
+  <view class="vertical-tabs">
+    <button class="vertical-tab {{activeTab === 'site' ? 'active' : ''}}" data-tab="site" bindtap="switchTab">站点配置</button>
+    <button class="vertical-tab {{activeTab === 'role' ? 'active' : ''}}" data-tab="role" bindtap="switchTab">角色管理</button>
+  </view>
+  <view class="tab-content">
+  <!-- 站点配置内容已跳转到site-manage页面 -->
+    <view wx:if="{{activeTab === 'role'}}">
+      <include src="role-manage.wxml" />
+    </view>
+  </view>
+</view>

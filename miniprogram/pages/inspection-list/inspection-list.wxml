@@ -1,0 +1,177 @@
+
+<!-- 顶部安全区 -->
+<view class="safe-area"></view>
+<!-- 顶部信息区 -->
+<view class="header">
+  <picker mode="selector" range="{{plantList}}" value="{{plantIndex}}" bindchange="onPlantChange">
+    <view class="plant-picker-area">
+      <text class="plant-label">当前水厂：</text>
+      <text class="plant-selected">{{plantList[plantIndex]}}</text>
+      <text class="arrow-down">▼</text>
+    </view>
+  </picker>
+</view>
+
+<!-- 操作按钮区 -->
+<view class="add-btn-area">
+  <button class="add-btn" bindtap="goToAddIssue">+ 添加整改单</button>
+  <button class="refresh-btn" bindtap="onRefresh">刷新</button>
+</view>
+
+<!-- 整改单卡片列表区 -->
+<scroll-view scroll-y="true" class="issue-list">
+  <block wx:if="{{pendingList.length === 0 && timeoutList.length === 0 && doneList.length === 0}}">
+    <view class="no-issue">运行良好，暂无整改单</view>
+  </block>
+  <view wx:if="{{pendingList.length}}">
+    <view class="status-title status-pending group-title" data-group="pending" bindtap="toggleGroup">
+      待整改
+      <text class="arrow-icon">{{showPending ? '▲' : '▼'}}</text>
+    </view>
+    <block wx:if="{{showPending}}">
+      <block wx:for="{{pendingList}}" wx:key="_id">
+        <view class="issue-card" bindtap="goToDetail" data-id="{{item._id}}">
+          <view class="card-top">
+            <view class="title">整改单编号：<text class="strong">{{item.id}}</text></view>
+            <view class="status-tag-right">
+              <text class="status-pending">{{item.displayStatus}}</text>
+            </view>
+          </view>
+          <view class="card-middle">
+            <view class="row-info">
+              <text class="label">创建时间：</text>
+              <text class="value">{{item.displayRecordTime}}</text>
+            </view>
+            <view class="row-info">
+              <text class="label">建议完成期限：</text>
+              <text class="value">{{item.deadline}}</text>
+            </view>
+            <view class="row-info">
+              <text class="label">问题描述：</text>
+              <text class="value">{{item.displayDesc}}</text>
+            </view>
+          </view>
+        </view>
+      </block>
+    </block>
+  </view>
+  <view wx:if="{{timeoutList.length}}">
+    <view class="status-title status-timeout group-title" data-group="timeout" bindtap="toggleGroup">
+      超时未整改
+      <text class="arrow-icon">{{showTimeout ? '▲' : '▼'}}</text>
+    </view>
+    <block wx:if="{{showTimeout}}">
+      <block wx:for="{{timeoutList}}" wx:key="_id">
+        <view class="issue-card" bindtap="goToDetail" data-id="{{item._id}}">
+          <view class="card-top">
+            <view class="title">整改单编号：<text class="strong">{{item.id}}</text></view>
+            <view class="status-tag-right">
+              <text class="status-timeout">{{item.displayStatus}}</text>
+            </view>
+          </view>
+          <view class="card-middle">
+            <view class="row-info">
+              <text class="label">创建时间：</text>
+              <text class="value">{{item.displayRecordTime}}</text>
+            </view>
+            <view class="row-info">
+              <text class="label">建议完成期限：</text>
+              <text class="value">{{item.deadline}}</text>
+            </view>
+            <view class="row-info">
+              <text class="label">问题描述：</text>
+              <text class="value">{{item.displayDesc}}</text>
+            </view>
+          </view>
+        </view>
+      </block>
+    </block>
+  </view>
+  <view wx:if="{{doneList.length}}">
+    <view class="status-title status-done group-title" data-group="done" bindtap="toggleGroup">
+      已整改
+      <text class="arrow-icon">{{showDone ? '▲' : '▼'}}</text>
+    </view>
+    <block wx:if="{{showDone}}">
+      <block wx:for="{{doneList}}" wx:key="_id">
+        <view class="issue-card" bindtap="goToDetail" data-id="{{item._id}}">
+          <view class="card-top">
+            <view class="title">整改单编号：<text class="strong">{{item.id}}</text></view>
+            <view class="status-tag-right">
+              <text class="status-done">{{item.displayStatus}}</text>
+            </view>
+          </view>
+          <view class="card-middle">
+            <view class="row-info">
+              <text class="label">创建时间：</text>
+              <text class="value">{{item.displayRecordTime}}</text>
+            </view>
+            <view class="row-info">
+              <text class="label">建议完成期限：</text>
+              <text class="value">{{item.deadline}}</text>
+            </view>
+            <view class="row-info">
+              <text class="label">问题描述：</text>
+              <text class="value">{{item.displayDesc}}</text>
+            </view>
+          </view>
+        </view>
+      </block>
+    </block>
+  </view>
+</scroll-view>
+<style>
+.status-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  margin: 32rpx 0 12rpx 0;
+}
+.status-pending {
+  color: #ff3b30;
+}
+.status-timeout {
+  color: #888;
+}
+.status-done {
+  color: #1aad19;
+}
+</style>
+<style>
+.group-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  user-select: none;
+  background: #2196f3;
+  color: #fff;
+  border-radius: 12rpx;
+  padding: 12rpx 24rpx;
+  margin-bottom: 8rpx;
+}
+.arrow-icon {
+  font-size: 28rpx;
+  margin-left: 12rpx;
+  color: #fff;
+}
+</style>
+<style>
+.status-tag-right {
+  position: absolute;
+  right: 24rpx;
+  top: 24rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 16rpx;
+  font-size: 26rpx;
+  font-weight: bold;
+  background: #f5f5f5;
+}
+</style>
+<style>
+.no-issue {
+  text-align: center;
+  color: #888;
+  font-size: 32rpx;
+  margin: 60rpx 0;
+}
+</style>
